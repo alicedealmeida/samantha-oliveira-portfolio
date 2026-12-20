@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samantha Oliveira — Ilustrações</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fontes artísticas do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="top-nav">
+      <a href="#galeria" class="nav-link">Galeria</a>
+      <a href="#contato" class="nav-link">Contato</a>
+      <button id="theme-toggle" class="theme-btn" aria-label="Alternar tema claro e escuro">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-text">Escuro</span>
+      </button>
+    </nav>
+
+    <div class="hero-content">
+      <span class="hero-badge">Portfólio Artístico</span>
+      <h1 class="artist-name">Samantha Oliveira</h1>
+      <p class="artist-tagline">Ilustrações, cores e histórias visuais feitas à mão.</p>
+      
+      <!-- Detalhe artístico ondulado -->
+      <svg class="wave-divider" viewBox="0 0 180 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M2 7C17 1 32 13 47 7C62 1 77 13 92 7C107 1 122 13 137 7C152 1 167 13 178 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <main id="galeria" class="gallery-container">
+    <section class="masonry-grid" id="gallery">
+      <!-- Carregado automaticamente pelo script abaixo -->
+    </section>
+  </main>
+
+  <!-- Seção de Contato -->
+  <section id="contato" class="contact-section">
+    <div class="contact-card">
+      <span class="section-eyebrow">Vamos conversar?</span>
+      <h2 class="contact-title">Encomendas &amp; Contato</h2>
+      <p class="contact-text">
+        Gostou do meu trabalho ou quer encomendar uma ilustração personalizada? 
+        Entre em contato por qualquer um dos canais abaixo.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:contato@samanthaoliveira.com" class="contact-btn primary">
+          ✉️ Enviar E-mail
+        </a>
+        <a href="https://instagram.com/seuusuario" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          📸 Instagram
+        </a>
+        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          💬 WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Samantha Oliveira. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Pop-up em resolução original (Lightbox) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Fechar imagem">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Atualiza o ano automaticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Alternância de tema Claro / Escuro
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      localStorage.setItem('theme', nextTheme);
+    });
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Claro';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Escuro';
+      }
+    }
+
+    // 3. Carrega img-1 até img-29 automaticamente
+    const gallery = document.getElementById('gallery');
+    const totalImages = 29;
+
+    for (let i = 1; i <= totalImages; i++) {
+      // img-1 a img-8 são .jpg; img-9 a img-29 são .jpeg
+      const ext = i <= 8 ? 'jpg' : 'jpeg';
+      const src = `images/img-${i}.${ext}`;
+      const title = `Ilustração ${i}`;
+
+      const figure = document.createElement('figure');
+      figure.className = 'art-card';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = title;
+      img.loading = 'lazy';
+
+      img.addEventListener('click', () => openLightbox(src, title));
+
+      figure.appendChild(img);
+      gallery.appendChild(figure);
+    }
+
+    // 4. Lógica do Pop-up (Lightbox)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxCaption.textContent = title;
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
